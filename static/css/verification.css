@@ -1,0 +1,28 @@
+.verification-valid {
+  border: 3px solid #22C55E;
+  background: #ECFDF5;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.verification-invalid {
+  border: 3px solid #DC2626;
+  background: #FEF2F2;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.upload-label{
+    font-weight:600;
+    margin-bottom:10px;
+    display:block;
+}
+
+#qrImageInput{
+    max-width:300px;
+    margin:auto;
+}
+
+.scanner-container{
+    text-align:center;
+}

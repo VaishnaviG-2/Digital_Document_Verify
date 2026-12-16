@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Verification Logs</h3>
+
+<table class="table table-bordered">
+<tr>
+  <th>ID</th>
+  <th>Document</th>
+  <th>IP</th>
+  <th>Date</th>
+</tr>
+
+{% for log in logs %}
+<tr>
+  <td>{{ log.verification.verification_id }}</td>
+  <td>{{ log.verification.document.title }}</td>
+  <td>{{ log.ip_address }}</td>
+  <td>{{ log.verified_at }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

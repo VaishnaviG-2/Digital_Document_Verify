@@ -1,0 +1,36 @@
+<h4 class="mb-3">Documents</h4>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>User</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    {% for doc in docs %}
+    <tr>
+      <td>{{ doc.title }}</td>
+      <td>{{ doc.user.username }}</td>
+      <td>
+        {% if doc.status == 'approved' %}
+          <span class="badge bg-success">Approved</span>
+        {% elif doc.status == 'pending' %}
+          <span class="badge bg-warning">Pending</span>
+        {% else %}
+          <span class="badge bg-danger">Rejected</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="3" class="text-center text-muted">
+        No documents found
+      </td>
+    </tr>
+    {% endfor %}
+
+  </tbody>
+</table>

@@ -1,0 +1,192 @@
+:root {
+    --primary-color: #2e7d32;
+    --secondary-color: #388e3c;
+    --success-color: #4caf50;
+    --info-color: #81c784;
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --text-main: #2b2d42;
+}
+
+body {
+    background: var(--bg-gradient);
+    font-family: 'Inter', 'Poppins', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Glassmorphism Cards */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+}
+
+/* Navbar Enhancements */
+.navbar {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--primary-color) !important;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar .btn {
+    border-radius: 30px;
+    padding: 0.5rem 1.2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Overrides for Bootstrap Primary Colors */
+.text-primary,
+.text-info {
+    color: var(--primary-color) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.bg-info {
+    background-color: var(--info-color) !important;
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #2e7d32, #66bb6a);
+    border: none;
+    box-shadow: 0 4px 15px rgba(102, 187, 106, 0.3);
+}
+
+.btn-info {
+    background: linear-gradient(45deg, var(--info-color), var(--success-color));
+    border: none;
+    color: white;
+}
+
+/* Inputs */
+.form-control {
+    border-radius: 12px;
+    padding: 0.75rem 1.2rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+    border-color: var(--primary-color);
+    background: #fff;
+}
+
+/* Utilities */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    color: #1b5e20;
+}
+
+.align-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.mt-custom {
+    margin-top: 5rem;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+}
+
+.stat-card {
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle-btn {
+    font-size: 1.2rem;
+    color: var(--text-main);
+}
+
+body.dark-mode {
+    background: #121212 !important;
+    color: #ffffff !important;
+}
+
+:root {
+    --bg-color: #ffffff;
+    --text-main: #111111;
+    --card-bg: #ffffff;
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --text-main: #ffffff;
+    --card-bg: #1e1e1e;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-main);
+}
+
+.navbar {
+    background: var(--card-bg) !important;
+    color: var(--text-main);
+}

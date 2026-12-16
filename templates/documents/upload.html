@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center align-items-center mb-5 mt-4">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow p-5 border-0 rounded-4"
+      style="background: rgba(255,255,255,0.9); backdrop-filter: blur(10px);">
+      <div class="text-center mb-4">
+        <div
+          class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow-sm"
+          style="width: 60px; height: 60px;">
+          <i class="fa-solid fa-cloud-arrow-up fs-3"></i>
+        </div>
+        <h3 class="fw-bold text-dark">Upload Document</h3>
+        <p class="text-muted small">Select a file to securely upload and submit for verification</p>
+      </div>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-4 form-custom-style">
+          {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill shadow-sm fw-bold">
+          <i class="fa-solid fa-paper-plane me-2"></i> Submit for Verification
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Quick style for django generated forms */
+  .form-custom-style input[type="text"],
+  .form-custom-style select,
+  .form-custom-style textarea {
+    width: 100%;
+    padding: 0.75rem 1.2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-custom-style input[type="file"] {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 12px;
+    border: 1px dashed var(--primary-color);
+    background: rgba(67, 97, 238, 0.05);
+    margin-bottom: 1rem;
+  }
+
+  .form-custom-style input:focus {
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    border-color: var(--primary-color);
+    outline: none;
+  }
+
+  .form-custom-style label {
+    font-weight: 600;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const categorySelect = document.getElementById('id_category');
+    const subcategoryInput = document.getElementById('id_subcategory');
+    const descriptionInput = document.getElementById('id_description');
+    
+    if (!categorySelect || !subcategoryInput) return;
+    
+    // Get wrapper elements (the <p> tags holding the fields)
+    const subcategoryWrapper = subcategoryInput.closest('p');
+    const descriptionWrapper = descriptionInput ? descriptionInput.closest('p') : null;
+    
+    const subcategoriesMap = {
+        'academic': [
+            '10th Marksheet (SSLC)', '11th Marksheet', '12th Marksheet (HSC)',
+            'Diploma Certificates', 'UG Degree Certificates', 'PG Degree Certificates',
+            'Marksheet (General)', 'Provisional Certificates', 'Transfer Certificate (TC)'
+        ],
+        'government': [
+            'Aadhaar Card', 'PAN Card', 'Birth Certificate', 'Community / Caste Certificate',
+            'Income Certificate', 'Domicile Certificate', 'Driving License', 'Nativity Certificate'
+        ],
+        'participation': [
+            'Appreciation Certificate', 'Participation Certificate', 'Sports Certificate',
+            'Cultural Event Certificate', 'Workshop / Seminar Certificate', 'Internship Certificate',
+            'Project Completion Certificate', 'NSS / NCC Certificate'
+        ],
+        'professional': [
+            'Online Course Certificates', 'NPTEL Certificates', 'Technical Certifications',
+            'Programming Certifications', 'Skill Development Certificates', 'Language Certifications'
+        ],
+        'employment': [
+            'Offer Letter', 'Experience Certificate', 'Relieving Letter', 'Salary Slips', 'Appointment Letter'
+        ]
+    };
+
+    // Create custom UI select for subcategory
+    const uiSubcategory = document.createElement('select');
+    uiSubcategory.id = 'ui_subcategory';
+    uiSubcategory.className = 'form-select';
+    
+    // Add custom style so it matches form inputs
+    uiSubcategory.style.width = '100%';
+    uiSubcategory.style.padding = '0.75rem 1.2rem';
+    uiSubcategory.style.borderRadius = '12px';
+    uiSubcategory.style.border = '1px solid rgba(0, 0, 0, 0.1)';
+    uiSubcategory.style.background = 'rgba(255, 255, 255, 0.9)';
+    
+    // Hide original text input and put select in its place
+    subcategoryInput.style.display = 'none';
+    subcategoryInput.parentNode.insertBefore(uiSubcategory, subcategoryInput.nextSibling);
+
+    // Link UI select to hidden input
+    uiSubcategory.addEventListener('change', function() {
+        subcategoryInput.value = this.value;
+    });
+
+    function updateLogic() {
+        const val = categorySelect.value;
+        
+        if (val === 'other') {
+            // Hide subcategory, show description
+            if (subcategoryWrapper) subcategoryWrapper.style.display = 'none';
+            if (descriptionWrapper) descriptionWrapper.style.display = 'block';
+            subcategoryInput.value = ''; // clear
+        } else if (subcategoriesMap[val]) {
+            // Show subcategory, hide description
+            if (subcategoryWrapper) subcategoryWrapper.style.display = 'block';
+            if (descriptionWrapper) descriptionWrapper.style.display = 'none';
+            if (descriptionInput) descriptionInput.value = ''; // clear
+            
+            // Populate subcategories
+            uiSubcategory.innerHTML = '';
+            
+            // Add default empty option
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            defaultOpt.textContent = '--- Select Subcategory ---';
+            uiSubcategory.appendChild(defaultOpt);
+            
+            subcategoriesMap[val].forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.textContent = sub;
+                uiSubcategory.appendChild(opt);
+            });
+            
+            uiSubcategory.value = '';
+            subcategoryInput.value = '';
+            
+        } else {
+            // Fallback (e.g. empty selection)
+            if (subcategoryWrapper) subcategoryWrapper.style.display = 'none';
+            if (descriptionWrapper) descriptionWrapper.style.display = 'none';
+        }
+    }
+
+    categorySelect.addEventListener('change', updateLogic);
+    updateLogic();
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load tz %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <div>
+        <h3 class="fw-bold mb-1"><i class="fa-solid fa-list-check text-primary me-2"></i>Verification Logs</h3>
+        <p class="text-muted mb-0">System-wide audit trail of all verification queries.</p>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light">
+                <tr>
+                    <th class="ps-4 py-3 text-muted fw-semibold">Verification ID</th>
+                    <th class="py-3 text-muted fw-semibold">Document</th>
+                    <th class="py-3 text-muted fw-semibold">IP Address</th>
+                    <th class="py-3 text-muted fw-semibold text-center">Timestamp</th>
+                </tr>
+            </thead>
+
+            <tbody class="border-top-0">
+                {% for log in logs %}
+                <tr>
+                    <td class="ps-4 py-3 fw-medium text-dark">
+                        <code class="text-primary bg-light px-2 py-1 rounded">
+                            {{ log.verification.verification_id }}
+                        </code>
+                    </td>
+
+                    <td class="py-3">
+                        <i class="fa-regular fa-file-lines text-muted me-2"></i>
+                        {{ log.verification.document.title }}
+                    </td>
+
+                    <td class="py-3">
+                        <i class="fa-solid fa-globe text-muted me-1"></i>
+                        {{ log.ip_address }}
+                    </td>
+
+                    <td class="py-3 text-muted small text-center">
+                        <i class="fa-regular fa-calendar-check me-1"></i>
+                        <span class="text-muted">
+                            {{ log.verified_at|date:"M d, Y h:i A" }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-5 text-muted">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-clipboard text-muted fs-1 opacity-50"></i>
+                        </div>
+                        <h5>No verification logs yet.</h5>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+s
+        </table>
+    </div>
+</div>
+
+{% endblock %}

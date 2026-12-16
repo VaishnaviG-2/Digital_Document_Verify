@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% load tz %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+  <div>
+    <h3 class="fw-bold mb-1"><i class="fa-solid fa-chart-pie text-primary me-2"></i>Analytics Overview</h3>
+    <p class="text-muted mb-0">System metrics and document review administration.</p>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card h-100 border-0 shadow-sm p-4 text-center hover-lift" 
+    data-type="users"
+      style="cursor:pointer; background: linear-gradient(135deg, rgba(67,97,238,0.1), rgba(67,97,238,0.2));">
+      <div class="mb-2"  >
+        <i class="fa-solid fa-users text-primary fs-2"></i>
+      </div>
+      <h6 class="text-muted fw-bold text-uppercase mb-1">Total Users</h6>
+      <h2 class="fw-bold text-dark mb-0">{{ total_users }}</h2>
+    </div>
+  </div>
+
+ 
+
+  <div class="col-md-3">
+    
+    <div class="card stat-card h-100 border-0 shadow-sm p-4 text-center hover-lift" data-type="documents"
+      style="cursor:pointer; background: linear-gradient(135deg, rgba(76,201,240,0.1), rgba(76,201,240,0.2));">
+      <div class="mb-2"  ><i class="fa-regular fa-file-lines text-info fs-2"></i></div>
+      <h6 class="text-muted fw-bold text-uppercase mb-1">Total Docs</h6>
+      <h2 class="fw-bold text-dark mb-0">{{ total_docs }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+   
+    <div class="card stat-card h-100 border-0 shadow-sm p-4 text-center hover-lift" data-type="approved"
+      style="cursor:pointer; background: linear-gradient(135deg, rgba(56,239,125,0.1), rgba(17,153,142,0.2));">
+      <div class="mb-2"  ><i class="fa-solid fa-check-circle text-success fs-2"></i></div>
+      <h6 class="text-muted fw-bold text-uppercase mb-1">Approved</h6>
+      <h2 class="fw-bold text-dark mb-0">{{ approved_docs }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+ 
+    <div class="card stat-card h-100 border-0 shadow-sm p-4 text-center hover-lift" data-type="pending"
+      style="cursor:pointer; background: linear-gradient(135deg, rgba(255,193,7,0.1), rgba(255,193,7,0.2));">
+      <div class="mb-2"  ><i class="fa-solid fa-clock text-warning fs-2"></i></div>
+      <h6 class="text-muted fw-bold text-uppercase mb-1">Pending</h6>
+      <h2 class="fw-bold text-dark mb-0">{{ pending_count }}</h2>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-md-6">
+    
+    <div class="card stat-card h-100 border-0 shadow-sm p-4 text-center hover-lift" data-type="rejected"
+      style="cursor:pointer; background: linear-gradient(135deg, rgba(220,53,69,0.1), rgba(220,53,69,0.2));">
+      <div class="mb-2"  ><i class="fa-solid fa-ban text-danger fs-2"></i></div>
+      <h6 class="text-muted fw-bold text-uppercase mb-1">Rejected Documents</h6>
+      <h2 class="fw-bold text-danger mb-0">{{ rejected_count }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+   
+    <div class="card stat-card h-100 border-0 shadow-sm p-4 text-center hover-lift" data-type="verifications"
+      style="cursor:pointer; background: linear-gradient(135deg, rgba(40,167,69,0.1), rgba(40,167,69,0.2));">
+      <div class="mb-2"  ><i class="fa-solid fa-shield-check text-success fs-2"></i></div>
+      <h6 class="text-muted fw-bold text-uppercase mb-1">Total Verifications</h6>
+      <h2 class="fw-bold text-success mb-0">{{ total_verifications }}</h2>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8 mb-4">
+    <h5 class="fw-bold mb-3"><i class="fa-regular fa-clock text-warning me-2"></i>Pending Documents</h5>
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th class="ps-4 py-3 text-muted fw-semibold">User</th>
+              <th class="py-3 text-muted fw-semibold">Title</th>
+              <th class="py-3 text-muted fw-semibold">Uploaded</th>
+              <th class="pe-4 py-3 text-muted fw-semibold text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody class="border-top-0">
+            {% for doc in pending_docs %}
+            <tr>
+              <td class="ps-4 py-3 fw-medium">
+                <i class="fa-regular fa-user text-muted me-2"></i> {{ doc.user.username }}
+              </td>
+              <td class="py-3 text-dark">{{ doc.title }}</td>
+              <td>
+        <i class="bi bi-calendar"></i>
+        {{ doc.uploaded_at|date:"M d, Y h:i A" }}
+    </td>
+              <td class="pe-4 py-3 text-end">
+                <a href="{% url 'review_document' doc.pk %}" class="btn btn-sm btn-primary rounded-pill px-3 shadow-sm">
+                  Review
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4" class="text-center py-4 text-muted">No pending documents to review.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4 mb-4">
+    <h5 class="fw-bold mb-3"><i class="fa-solid fa-chart-doughnut text-info me-2"></i>Verification Stats</h5>
+    <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100">
+      <div style="width: 100%; max-width: 300px; height: 300px; margin: auto; position: relative;">
+        <canvas id="verificationChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="dataModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        Loading...
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('verificationChart');
+
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Pending', 'Approved', 'Rejected'],
+      datasets: [{
+        data: [
+          {{ pending_count }},
+      {{ approved_docs }},
+          {{ rejected_count }}
+        ],
+    backgroundColor: [
+    '#ffc107',
+    '#28a745',
+    '#dc3545'
+  ],
+    borderWidth: 0,
+    hoverOffset: 4
+      }]
+    },
+    options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: {
+          padding: 20,
+          font: { family: "'Inter', sans-serif" }
+        }
+      }
+    },
+    cutout: '70%'
+  }
+  });
+
+document.querySelectorAll('.stat-card').forEach(card => {
+  card.addEventListener('click', function () {
+
+    const type = this.dataset.type;
+
+    fetch(`/documents/admin-dashboard-data/${type}/`)
+      .then(res => res.text())
+      .then(data => {
+
+        document.getElementById('modalBody').innerHTML = data;
+
+        const titles = {
+          users: "All Users",
+          documents: "All Documents",
+          approved: "Approved Documents",
+          pending: "Pending Documents",
+          rejected: "Rejected Documents",
+          verifications: "Verification Logs"
+        };
+
+        document.getElementById('modalTitle').innerText = titles[type] || "Details";
+
+        const modal = new bootstrap.Modal(document.getElementById('dataModal'));
+        modal.show();
+      });
+
+  });
+});
+</script>
+
+{% endblock %}

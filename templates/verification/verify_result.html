@@ -1,0 +1,291 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .certificate-wrapper {
+        max-width: 850px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 40px 50px;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        font-family: 'Inter', sans-serif;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Watermark background */
+    .certificate-wrapper::before {
+        content: '\f132';
+        /* shield icon */
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 300px;
+        color: rgba(67, 97, 238, 0.03);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .certificate-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+    }
+
+    .header-row h4 {
+        margin: 0;
+        color: var(--primary-color);
+        font-weight: 800;
+    }
+
+    .title-section {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .title-section h2 {
+        font-weight: 800;
+        color: #1d3557;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .title-section .subtitle {
+        font-size: 1.1rem;
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .detail-box {
+        background: #f8f9fa;
+        padding: 15px 20px;
+        border-radius: 8px;
+        border-left: 4px solid var(--primary-color);
+    }
+
+    .detail-label {
+        font-size: 0.85rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .detail-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2b2d42;
+    }
+
+    .qr-verified-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 30px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .qr-box {
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .qr-box img {
+        width: 140px;
+        height: 140px;
+        display: block;
+    }
+
+    .verified-stamp {
+        text-align: right;
+    }
+
+    .verified-badge {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 15px rgba(56, 239, 125, 0.4);
+        margin-bottom: 15px;
+    }
+
+    .stamp-text {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .note-box {
+        margin-top: 30px;
+        padding: 20px;
+        background: rgba(67, 97, 238, 0.05);
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #495057;
+        border-left: 4px solid var(--info-color);
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+
+        .navbar,
+        footer,
+        .btn {
+            display: none !important;
+        }
+
+        .certificate-wrapper {
+            box-shadow: none;
+            border: 1px solid #ddd;
+            margin: 0;
+        }
+    }
+</style>
+
+
+<div class="container mt-5">
+
+<div class="card shadow-lg border-0 p-4">
+
+<!-- HEADER -->
+<div class="text-center mb-4">
+
+<img src="{% static 'images/logo.png' %}" width="60">
+
+<h3 class="fw-bold text-success mt-2">
+SecureVerify
+</h3>
+
+<p class="text-muted">
+Secure Digital Document Registry
+</p>
+
+<hr>
+
+</div>
+
+
+<div class="row">
+
+<!-- LEFT SIDE -->
+<div class="col-md-4 text-center">
+
+{% if verification.document.user.profile_photo %}
+<img src="{{ verification.document.user.profile_photo.url }}"
+     class="rounded shadow mb-3"
+     style="width:160px;height:160px;object-fit:cover;">
+{% endif %}
+
+{% if verification.qr_code %}
+<img src="{{ verification.qr_code.url }}"
+     class="shadow"
+     style="width:120px;border:1px solid #ddd;padding:10px;">
+{% endif %}
+
+</div>
+
+
+<!-- RIGHT SIDE DETAILS -->
+<div class="col-md-8">
+
+<h5 class="mb-3 text-success">Document Details</h5>
+
+<p><strong>Title :</strong>
+{{ verification.document.title }}</p>
+
+<p><strong>Issued To :</strong>
+{{ verification.document.user.username }}</p>
+
+<p><strong>Verification ID :</strong>
+{{ verification.verification_id }}</p>
+
+<p><strong>Issued Date :</strong>
+{{ verification.created_at|date:"F d, Y H:i" }}</p>
+
+</div>
+
+</div>
+
+
+<hr>
+
+<!-- VERIFICATION BADGE -->
+<div class="row align-items-center">
+
+<div class="col-md-6">
+
+<img src="{% static 'images/logo.png' %}" width="350" height="250">
+
+</div>
+
+<div class="col-md-6 text-end">
+
+<h5 class="text-success fw-bold">
+✔ Officially Verified
+</h5>
+
+<p class="mb-0">
+Status: Approved & Authenticated
+</p>
+
+<p class="text-muted">
+Digitally signed by SecureVerify
+</p>
+
+</div>
+
+</div>
+
+<hr>
+
+
+<!-- DOWNLOAD BUTTON -->
+<div class="text-center mt-3">
+
+<a href="{% url 'verification:download_certificate' verification.verification_id %}"
+   class="btn btn-success px-4 py-2">
+
+Download Certificate
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

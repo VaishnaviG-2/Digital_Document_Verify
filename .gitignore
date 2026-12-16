@@ -1,0 +1,29 @@
+
+# Environment variables
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django database
+db.sqlite3
+
+# Virtual environment
+venv/
+.venv/
+
+# Media uploads (personal documents)
+media/
+
+# Temporary/debug files
+tmp/
+debug_*
+output.txt
+ocr_dump.txt
+scratch_roi.jpg
+
+# IDE files
+.vscode/
+.idea/

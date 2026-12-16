@@ -1,0 +1,43 @@
+.dashboard-wrapper {
+  display: flex;
+}
+
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #111111, #1E1E1E);
+  color: white;
+  padding: 25px;
+}
+
+.sidebar a {
+  color: #22C55E;
+  display: block;
+  margin-bottom: 15px;
+  text-decoration: none;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 40px;
+  background: linear-gradient(135deg, #F5F7F6, #FFFFFF);
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #0E7C3A, #22C55E);
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}

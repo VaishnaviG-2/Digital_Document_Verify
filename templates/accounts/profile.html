@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="card shadow-lg border-0 rounded-4 p-4 position-relative">
+
+<!-- EDIT BUTTON LEFT TOP -->
+<a href="{% url 'edit_profile' %}"
+   class="btn btn-primary position-absolute"
+   style="top:20px; left:20px;">
+   Edit
+</a>
+
+<h2 class="text-center mb-4 text-success">My Profile</h2>
+
+<div class="row align-items-center">
+
+<!-- PROFILE PHOTO -->
+<div class="col-md-4 text-center">
+
+{% if request.user.profile_photo %}
+<img src="{{ request.user.profile_photo.url }}"
+     class="rounded-circle shadow"
+     style="width:180px;height:180px;object-fit:cover;">
+{% else %}
+<img src="https://via.placeholder.com/180"
+     class="rounded-circle shadow">
+{% endif %}
+
+</div>
+
+<!-- USER DETAILS -->
+<div class="col-md-8">
+
+<p class="fs-5"><strong>Name :</strong> {{ request.user.username }}</p>
+
+<p class="fs-5"><strong>Email :</strong> {{ request.user.email }}</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

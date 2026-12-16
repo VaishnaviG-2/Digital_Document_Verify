@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Secure Document Verification</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/government.css">
+
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/verification.css' %}">
+<link rel="stylesheet" href="{% static 'css/government.css' %}">
+</head>
+
+<body>
+{% load static %}
+<header class="gov-header">
+  <div class="container">
+     <img src="{% static 'images/emblem.png' %}" alt="Emblem">
+    <h2>Secure Digital Verification Authority</h2>
+  </div>
+</header>
+
+<main class="main-container">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="gov-footer">
+  © 2026 Secure Verification Authority | All Rights Reserved
+</footer>
+
+</body>
+</html>

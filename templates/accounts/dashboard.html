@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row mb-4 pt-3">
+    <div class="col-12">
+        <div class="d-flex align-items-center justify-content-between p-4 card border-0 shadow-sm"
+            style="background: linear-gradient(135deg, var(--primary-color), var(--info-color)); color: white;">
+            <div>
+                <h2 class="fw-bold mb-1 text-white">Welcome back, {{ request.user.username }}!</h2>
+                <p class="mb-0 opacity-75"><i class="fa-solid fa-user-shield me-1"></i> Role: <span
+                        class="fw-semibold">{{ request.user.role|title }}</span></p>
+            </div>
+            <div class="bg-white bg-opacity-25 rounded-circle p-3 shadow-sm">
+                <i class="fa-solid fa-gauge-high fs-1 text-white"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm text-center p-4 hover-lift">
+            <div class="mb-3">
+                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 60px; height: 60px;">
+                    <i class="fa-solid fa-cloud-arrow-up fs-3"></i>
+                </div>
+            </div>
+            <h4 class="fw-bold">Upload Document</h4>
+            <p class="text-muted small mb-4">Securely upload a new document for processing and verification.</p>
+            <a href="{% url 'upload_document' %}" class="btn btn-outline-success rounded-pill px-4 mt-auto">
+                Upload Now
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm text-center p-4 hover-lift">
+            <div class="mb-3">
+                <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 60px; height: 60px;">
+                    <i class="fa-solid fa-folder-open fs-3"></i>
+                </div>
+            </div>
+            <h4 class="fw-bold">My Documents</h4>
+            <p class="text-muted small mb-4">View and manage all your securely uploaded and verified documents.</p>
+            <a href="{% url 'my_documents' %}" class="btn btn-primary rounded-pill px-4 mt-auto">
+                View Documents
+            </a>
+        </div>
+    </div>
+
+    {% if request.user.role == 'admin' %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm text-center p-4 hover-lift">
+            <div class="mb-3">
+                <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 60px; height: 60px;">
+                    <i class="fa-solid fa-clipboard-list fs-3"></i>
+                </div>
+            </div>
+            <h4 class="fw-bold">Verification Logs</h4>
+            <p class="text-muted small mb-4">Access system-wide verification logs and audit trails.</p>
+            <a href="{% url 'verification:verification_logs' %}" class="btn btn-outline-info rounded-pill px-4 mt-auto">
+                View Logs
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
